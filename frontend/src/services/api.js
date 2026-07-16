@@ -13,3 +13,9 @@ export const reviewApi = {
   getReport: (id) => api.get(`/reviews/reports/${id}`),
   runDemoWorkflow: () => api.post('/reviews/workflow/demo'),
 };
+
+export const discoveryApi = {
+  getRecommendations: (userId) => api.get(`/discover/recommendations/${userId}`),
+  sendChatMessage: (data) => api.post('/discover/chat', data),
+  acceptRecommendation: (recId) => api.post(`/discover/accept/${recId}`),
+};

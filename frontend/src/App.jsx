@@ -1,6 +1,8 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import WorkflowDemo from './pages/WorkflowDemo';
 import ReviewDashboard from './pages/ReviewDashboard';
+import DiscoverFeed from './pages/DiscoverFeed';
+import ChatDiscovery from './pages/ChatDiscovery';
 
 function Navbar() {
   return (
@@ -10,8 +12,10 @@ function Navbar() {
       </div>
       <div className="flex gap-4">
         <Link to="/" className="text-gray-600 hover:text-swiggy-primary">Home</Link>
-        <Link to="/workflow" className="text-gray-600 hover:text-swiggy-primary">AI Workflow</Link>
-        <Link to="/dashboard" className="text-gray-600 hover:text-swiggy-primary">Dashboard</Link>
+        <Link to="/workflow" className="text-gray-600 hover:text-swiggy-primary font-bold">AI Workflow</Link>
+        <Link to="/dashboard" className="text-gray-600 hover:text-swiggy-primary font-bold">Dashboard</Link>
+        <Link to="/discover" className="text-gray-600 hover:text-swiggy-primary font-bold">Discover Feed</Link>
+        <Link to="/chat" className="text-gray-600 hover:text-swiggy-primary font-bold">AI Chat</Link>
       </div>
     </nav>
   );
@@ -34,6 +38,8 @@ function App() {
         <Route path="/" element={<Landing />} />
         <Route path="/workflow" element={<WorkflowDemo />} />
         <Route path="/dashboard" element={<ReviewDashboard />} />
+        <Route path="/discover" element={<DiscoverFeed />} />
+        <Route path="/chat" element={<ChatDiscovery />} />
       </Routes>
     </BrowserRouter>
   );
