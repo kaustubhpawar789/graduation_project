@@ -19,3 +19,9 @@ export const discoveryApi = {
   sendChatMessage: (data) => api.post('/discover/chat', data),
   acceptRecommendation: (recId) => api.post(`/discover/accept/${recId}`),
 };
+
+export const researchApi = {
+  getInterviews: () => api.get('/research/interviews'),
+  getInterview: (id) => api.get(`/research/interviews/${id}`),
+  getValidationMatrix: () => api.get('/research/validation-matrix'),
+};

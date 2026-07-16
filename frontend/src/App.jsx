@@ -3,6 +3,7 @@ import WorkflowDemo from './pages/WorkflowDemo';
 import ReviewDashboard from './pages/ReviewDashboard';
 import DiscoverFeed from './pages/DiscoverFeed';
 import ChatDiscovery from './pages/ChatDiscovery';
+import ResearchHub from './pages/ResearchHub';
 
 function Navbar() {
   return (
@@ -16,6 +17,7 @@ function Navbar() {
         <Link to="/dashboard" className="text-gray-600 hover:text-swiggy-primary font-bold">Dashboard</Link>
         <Link to="/discover" className="text-gray-600 hover:text-swiggy-primary font-bold">Discover Feed</Link>
         <Link to="/chat" className="text-gray-600 hover:text-swiggy-primary font-bold">AI Chat</Link>
+        <Link to="/research" className="text-gray-600 hover:text-swiggy-primary font-bold">Research Hub</Link>
       </div>
     </nav>
   );
@@ -40,6 +42,7 @@ function App() {
         <Route path="/dashboard" element={<ReviewDashboard />} />
         <Route path="/discover" element={<DiscoverFeed />} />
         <Route path="/chat" element={<ChatDiscovery />} />
+        <Route path="/research" element={<ResearchHub />} />
       </Routes>
     </BrowserRouter>
   );
