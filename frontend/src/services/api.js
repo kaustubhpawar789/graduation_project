@@ -24,4 +24,5 @@ export const researchApi = {
   getInterviews: () => api.get('/research/interviews'),
   getInterview: (id) => api.get(`/research/interviews/${id}`),
   getValidationMatrix: () => api.get('/research/validation-matrix'),
+  addInterview: (data) => api.post('/research/interviews', data),
 };

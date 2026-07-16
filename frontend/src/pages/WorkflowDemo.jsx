@@ -25,14 +25,14 @@ export default function WorkflowDemo() {
       
       <div className="glass-card p-6 mb-8">
         <h2 className="text-xl font-bold mb-4">Pipeline Execution</h2>
-        <p className="text-gray-600 mb-4">This demo will run the 5-step analysis pipeline: Ingestion → Agent Analysis → Validation → Insight Generation.</p>
+        <p className="text-gray-600 mb-4">Fetching live discussions from Reddit and App Store.</p>
         
         <button 
           onClick={startWorkflow}
           disabled={loading}
-          className="bg-swiggy-primary text-white px-6 py-2 rounded-lg font-bold hover:opacity-90 disabled:opacity-50"
+          className="bg-swiggy-primary text-white px-8 py-3 rounded font-bold hover:bg-orange-600 transition-colors disabled:opacity-50"
         >
-          {loading ? 'Running AI Pipeline...' : 'Start Demo Workflow'}
+          {loading ? 'Fetching & Analyzing...' : 'Run Real-Time AI Pipeline'}
         </button>
       </div>
 

@@ -12,7 +12,7 @@ Here is the high-level phase-by-phase breakdown of the project execution.
 
 ### Phase 1: Review Analysis Workflow (Day 3–7) — *Deliverable 2*
 **Goal:** Build the AI Discovery Engine that analyzes user feedback.
-*   **Backend:** Implement `ReviewIngestionService` to load/scrub data. Build the `GroqAIService` to handle rate-limiting and API calls to Groq. Create specific AI Agents (`ThemeExtractionAgent`, `SentimentAnalysisAgent`) to process batches of reviews and validate quotes.
+*   **Backend:** Implement `ReviewIngestionService` to pull **Real-Time Data** using HTTP WebClient connectors for Reddit APIs and Apple App Store RSS feeds. Build the `GroqAIService` to handle rate-limiting and API calls to Groq. Create specific AI Agents (`ThemeExtractionAgent`) to process the live text and validate quotes.
 *   **Frontend:** Build the `WorkflowDemo.jsx` page to visually show the 5-step pipeline (Ingestion → AI Analysis → Validation → Insights). Build the `ReviewDashboard.jsx` to display the extracted themes and charts.
 
 ### Phase 2: Category Discovery MVP (Day 8–12) — *Deliverable 3*
@@ -21,9 +21,9 @@ Here is the high-level phase-by-phase breakdown of the project execution.
 *   **Frontend:** Build the `DiscoverFeed.jsx` page to show personalized recommendation cards with social proof. Build the `ChatDiscovery.jsx` page for the AI chat interface.
 
 ### Phase 3: User Research Integration (Day 8–13)
-**Goal:** Incorporate primary research from user interviews.
-*   **Action:** You must personally conduct 5-6 user interviews during this time.
-*   **Implementation:** Build the `ResearchHub.jsx` page and its backend endpoints to display interview summaries, quotes, and a Validation Matrix (comparing AI insights vs. your interview findings).
+**Goal:** Incorporate primary research from user interviews dynamically.
+*   **Action:** You will conduct real user interviews. No hardcoded seed data will be used.
+*   **Implementation:** Build the `ResearchHub.jsx` page with a Live Form to input interview summaries and insights. Display a Validation Matrix (comparing AI insights vs. your live interview findings) that updates in real-time.
 
 ### Phase 4: Slide Deck & Presentation (Day 14–17) — *Deliverable 1*
 **Goal:** Create the final 10-slide PDF presentation.

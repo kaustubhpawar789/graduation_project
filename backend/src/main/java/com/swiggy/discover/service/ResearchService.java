@@ -42,4 +42,26 @@ public class ResearchService {
     public List<InterviewInsight> getAllInsights() {
         return insightRepository.findAll();
     }
+
+    public Interview addInterview(com.swiggy.discover.dto.InterviewRequest request) {
+        Interview interview = new Interview();
+        interview.setParticipantName(request.getParticipantName());
+        interview.setParticipantSegment(request.getParticipantSegment());
+        interview.setCity(request.getCity());
+        interview.setKeyTakeaways(request.getKeyTakeaways());
+        interview.setInterviewDate(java.time.LocalDateTime.now());
+        Interview saved = interviewRepository.save(interview);
+
+        if (request.getInsights() != null) {
+            for (com.swiggy.discover.dto.InterviewRequest.InsightRequest ir : request.getInsights()) {
+                InterviewInsight insight = new InterviewInsight();
+                insight.setInterviewId(saved.getId());
+                insight.setInsightType(ir.getInsightType());
+                insight.setDescription(ir.getDescription());
+                insight.setQuote(ir.getQuote());
+                insightRepository.save(insight);
+            }
+        }
+        return saved;
+    }
 }

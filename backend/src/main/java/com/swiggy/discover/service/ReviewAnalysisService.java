@@ -23,24 +23,28 @@ public class ReviewAnalysisService {
     private final ReviewInsightRepository insightRepository;
     private final ThemeExtractionAgent themeAgent;
     private final QuoteValidationService quoteValidationService;
+    private final ReviewIngestionService ingestionService;
 
     public ReviewAnalysisService(ReviewRepository reviewRepository,
                                  AnalysisReportRepository reportRepository,
                                  ReviewInsightRepository insightRepository,
                                  ThemeExtractionAgent themeAgent,
-                                 QuoteValidationService quoteValidationService) {
+                                 QuoteValidationService quoteValidationService,
+                                 ReviewIngestionService ingestionService) {
         this.reviewRepository = reviewRepository;
         this.reportRepository = reportRepository;
         this.insightRepository = insightRepository;
         this.themeAgent = themeAgent;
         this.quoteValidationService = quoteValidationService;
+        this.ingestionService = ingestionService;
     }
 
     @Transactional
     public AnalysisReport runFullAnalysis(String reportTitle) {
-        List<Review> unprocessed = reviewRepository.findByIsProcessedFalse();
+        // Step 1: Real-time Ingestion
+        List<Review> unprocessed = ingestionService.ingestRealTimeData();
         if (unprocessed.isEmpty()) {
-            throw new RuntimeException("No unprocessed reviews found.");
+            throw new RuntimeException("No reviews were found on Reddit or App Store.");
         }
 
         AnalysisReport report = new AnalysisReport();
